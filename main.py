@@ -68,7 +68,7 @@ def X(b,side,d,al,be,pl,q):
  if not v:return -M+pl
  if d<=0 and not v[0][2]:return E(b,side)
  if d<0:d=0
- k=(bytes(b),side,q);e=T.get(k);t=None
+ k=(bytes(b),side);e=T.get(k);t=None
  if e:
   t=e[3]
   if e[0]>=d:
@@ -92,7 +92,7 @@ def X(b,side,d,al,be,pl,q):
  s=bs
  if s>M-128:s+=pl
  elif s<-M+128:s-=pl
- if len(T)>200000:T.clear()
+ if len(T)>500000:T.clear()
  T[k]=(d,s,3 if bs<=a0 else 2 if bs>=be else 1,(bm[0],bm[1],bm[2]))
  return bs
 def R(b,side,q,ms):
